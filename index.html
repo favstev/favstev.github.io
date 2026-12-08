@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>StevenSon – Geographer, data analyst, inventory manager</title>
+<meta name="claude:search" content="Personal portfolio and CV website of Stephen Favour Ojonuba (StevenSon), a geographer in Abuja, Nigeria. Covers his GIS and research work on water access, his experience, skills and certifications, and his journal article and Wiley book chapter. Styled like a topographic map with contour lines.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#EDF2F2; --surface:#F8FAFA; --ink:#10283A; --muted:#4A6272; --line:#C5D3D6;
+  --accent:#17766F; --accent-ink:#FFFFFF; --mark:#B7791F;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1B24; --surface:#142530; --ink:#E7F0F1; --muted:#9DB4BC; --line:#25404D;
+    --accent:#5CC2B8; --accent-ink:#06211F; --mark:#E0A84A; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1B24; --surface:#142530; --ink:#E7F0F1; --muted:#9DB4BC; --line:#25404D;
+  --accent:#5CC2B8; --accent-ink:#06211F; --mark:#E0A84A; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--mark);outline-offset:3px;border-radius:4px}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:.7rem;padding-bottom:.7rem}
+.brand{font:700 1.15rem var(--display);color:var(--ink);text-decoration:none}
+nav a{color:var(--muted);text-decoration:none;margin-left:1rem;font-weight:500;font-size:.95rem}
+nav a:hover{color:var(--accent)}
+.hero{position:relative;overflow:hidden;padding:4.5rem 0 4rem;border-bottom:1px solid var(--line)}
+#contours{position:absolute;right:-8%;top:-10%;width:min(80vw,46rem);height:auto;opacity:.9;pointer-events:none}
+#contours path{fill:none;stroke:var(--accent);stroke-width:1.2;opacity:.45}
+#contours path:nth-child(5n){stroke-width:2.2;opacity:.8}
+.hero .wrap{position:relative}
+.coords{font:500 .9rem var(--body);color:var(--muted);margin:0 0 1rem}
+h1{font:700 clamp(2.6rem,9vw,5.6rem)/1 var(--display);letter-spacing:-.02em;margin:0 0 1.25rem}
+.lede{font-size:clamp(1.15rem,2.6vw,1.4rem);max-width:34rem;margin:0 0 2rem;color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{display:inline-block;padding:.75rem 1.3rem;border-radius:.6rem;font-weight:600;text-decoration:none;border:2px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{color:var(--accent)}
+section{padding:3.75rem 0;border-bottom:1px solid var(--line)}
+h2{font:700 clamp(1.7rem,4vw,2.3rem)/1.15 var(--display);margin:0 0 1.5rem;letter-spacing:-.01em}
+h3{font:600 1.15rem var(--display);margin:0 0 .5rem}
+.about{display:grid;gap:2rem}
+.about p{margin:0 0 1rem;max-width:40rem}
+.facts{margin:0;padding:0;list-style:none;border-left:3px solid var(--mark);padding-left:1.1rem}
+.facts li{margin-bottom:.9rem}
+.facts b{display:block;font-weight:600}
+.facts span{color:var(--muted);font-size:.95rem}
+.grid{display:grid;gap:1.25rem}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:.9rem;padding:1.4rem}
+.panel p{margin:0;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem;padding:0;list-style:none}
+.tags li{font-size:.85rem;padding:.2rem .65rem;border:1px solid var(--line);border-radius:2rem;color:var(--ink)}
+.post{display:block;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:.6rem;padding:1.4rem;margin-bottom:1rem}
+.post p{margin:0 0 .75rem;color:var(--muted);max-width:40rem}
+.post .kind{font-weight:600;color:var(--mark);font-size:.9rem;margin-bottom:.35rem}
+.soon{border-style:dashed;border-left-width:1px}
+.certs{display:grid;gap:.75rem;padding:0;margin:0;list-style:none}
+.certs li{padding:.9rem 1.1rem;border:1px solid var(--line);border-radius:.6rem;background:var(--surface);font-weight:500}
+.job{padding:1.3rem 0;border-top:1px solid var(--line)}.job:first-of-type{border-top:0;padding-top:0}.job .when{color:var(--muted);font-size:.95rem;margin:0 0 .6rem}.job ul{margin:0;padding-left:1.2rem;max-width:42rem;color:var(--muted)}.job li{margin-bottom:.4rem}
+footer{padding:2.5rem 0 3rem;color:var(--muted);font-size:.95rem}
+.theme{background:none;border:1px solid var(--line);color:var(--muted);border-radius:2rem;padding:.3rem .8rem;font:500 .85rem var(--body);cursor:pointer}
+@media (min-width:46rem){
+  .about{grid-template-columns:1.6fr 1fr;gap:3rem}
+  .grid.three{grid-template-columns:repeat(3,1fr)}
+  .certs{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:34rem){nav a:nth-child(n+3){display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">StevenSon</a>
+    <nav aria-label="Main">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#writing">Writing</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <svg id="contours" viewBox="0 0 600 600" aria-hidden="true"></svg>
+    <div class="wrap">
+      <p class="coords">Abuja, Nigeria – 9.08° N, 7.40° E</p>
+      <h1>Stephen Favour Ojonuba</h1>
+      <p class="lede">I’m a geographer who uses GIS and data to study water access and spatial inequality, and to keep real-world records accurate.</p>
+      <div class="btns">
+        <a class="btn primary" href="#writing">Read my writing</a>
+        <a class="btn ghost" href="#about">About me</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <h2>About</h2>
+        <p>I graduated in Geography from Kogi State University with a Second Class Upper Division (CGPA 3.89/5.0). My research uses GIS and spatial analysis to study water accessibility, spatial inequality and environmental sustainability.</p>
+        <p>I have worked as a GIS analyst on cadastral mapping, in health data management and in procurement. Today I run inventory and store operations at a pharmaceutical distributor, and I’m looking to deepen my training in remote sensing and GIS at master’s level.</p>
+      </div>
+      <ul class="facts">
+        <li><b>Based in</b><span>Abuja, FCT, Nigeria</span></li>
+        <li><b>Currently</b><span>Inventory &amp; Store Officer, Vastovers Stemordz Ltd</span></li>
+        <li><b>Education</b><span>B.Sc. Geography, Kogi State University (2020)</span></li><li><b>Languages</b><span>English, Igala, Hausa</span></li>
+        <li><b>Research profile</b><span><a href="https://orcid.org/0009-0003-2677-6667">ORCID 0009-0003-2677-6667</a></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>What I do</h2>
+      <div class="grid three">
+        <div class="panel">
+          <h3>Data analysis</h3>
+          <p>Cleaning, checking and presenting data so the answer is clear to non-specialists.</p>
+          <ul class="tags"><li>Python</li><li>SQL</li><li>STATA</li><li>SPSS</li><li>Excel</li><li>Tableau</li><li>Power BI</li></ul>
+        </div>
+        <div class="panel">
+          <h3>GIS and mapping</h3>
+          <p>Cadastral mapping, thematic maps and GPS field data managed in a geodatabase.</p>
+          <ul class="tags"><li>ArcGIS</li><li>QGIS</li><li>AutoCAD</li><li>Remote sensing</li><li>GPS surveys</li></ul>
+        </div>
+        <div class="panel">
+          <h3>Inventory and supply chain</h3>
+          <p>Stock control and an Excel expiry-tracking system that cut monthly expiry-related losses by over 60%.</p>
+          <ul class="tags"><li>Stock control</li><li>Expiry tracking</li><li>Procurement</li><li>ODK and KoboToolbox</li></ul>
+        </div>
+      </div>
+      <h3 style="margin-top:2.5rem">Certifications</h3>
+      <ul class="certs">
+        <li>Advanced Diploma in GIS, Alison (2026)</li><li>Diploma in Project Management, Alison (2024)</li><li>Advanced Monitoring and Evaluation, Udemy (2024)</li><li>Data Science, HTML5 and Microsoft 365, Digital Nigeria (2022)</li><li>Mapping: spatial data acquisition, Waape and Rwazi (2021)</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <div class="job"><h3>Inventory &amp; Store Officer, Vastovers Stemordz Ltd</h3><p class="when">Utako, Abuja – Jun 2026 to present</p><ul><li>Built an Excel inventory and expiry tracking system that cut monthly expiry-related product loss by over 60% within three months.</li></ul></div>
+      <div class="job"><h3>Electronic Data Entry Clerk, Centre for Integrated Health Programs</h3><p class="when">Lagos – Feb 2022 to Sep 2024</p><ul><li>Ran programme reports and validated data in a clinical database of over 4,000 patient records using an SQL-based tool.</li><li>Sustained 98% data accuracy and helped train new clerks on data standards and confidentiality.</li></ul></div>
+      <div class="job"><h3>Procurement Officer, Ministry of Special Duties &amp; IGR</h3><p class="when">Alausa, Lagos – Mar 2021 to Feb 2022</p><ul><li>Managed procurement on the Biddingo e-procurement platform and kept complete records for audit and compliance reporting.</li></ul></div>
+      <div class="job"><h3>GIS / Data Analyst, Kogi State Lands and Housing Services Bureau</h3><p class="when">Lokoja – Sep 2018 to Mar 2019</p><ul><li>Managed a geospatial database of hundreds of land parcels and produced cadastral maps, land-use plans and subdivision layouts in ArcGIS, QGIS and AutoCAD.</li><li>Integrated GPS survey data, made Tableau visualisations for planners, and contributed to mapping informal settlements for urban renewal.</li></ul></div>
+      <h3 style="margin-top:2.5rem">Featured project</h3>
+      <div class="panel"><h3>Water access maps, Idah LGA</h3><p>Multi-scale context maps (national, state, local) and four thematic maps and charts in ArcGIS: a consumption choropleth, water-source analysis, distance accessibility and fetch-time burden. They became a core part of my journal article and book chapter. <a href="https://github.com/favstev/idah-lga-study-area-map">View on GitHub</a></p></div>
+    </div>
+  </section>
+
+  <section id="writing">
+    <div class="wrap">
+      <h2>Writing</h2>
+      <a class="post" href="https://journals.dbuniversity.ac.in/ojs/index.php/jdp/article/view/4026">
+        <div class="kind">Journal article, 2023</div>
+        <h3>Household water consumption patterns in Idah LGA, Kogi State</h3>
+        <p>A peer-reviewed study using spatial and statistical analysis to identify the key drivers of household water use.</p>
+        <span>Read the article</span>
+      </a>
+      <a class="post" href="https://doi.org/10.1002/9781394167463.ch3">
+        <div class="kind">Book chapter, 2024 (Wiley)</div>
+        <h3>Water resource management and sustainability</h3>
+        <p>A chapter on managing water resources in rapidly growing populations, with geospatial and statistical insights for environmental planning in developing regions.</p>
+        <span>Read the chapter</span>
+      </a>
+      <div class="post soon">
+        <div class="kind">Coming soon</div>
+        <h3>Notes on data, maps and supply chains</h3>
+        <p>Short articles on using geography and data in everyday business decisions will appear here.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Get in touch</h2>
+      <p style="max-width:34rem;margin:0 0 1.5rem">For research collaboration or GIS and data work, email me or find me on the profiles below.</p>
+      <div class="btns"><a class="btn primary" href="mailto:s.f.ojonuba@gmail.com">Email me</a><a class="btn ghost" href="https://www.linkedin.com/in/favstev">LinkedIn</a><a class="btn ghost" href="https://github.com/favstev">GitHub</a><a class="btn ghost" href="https://orcid.org/0009-0003-2677-6667">ORCID</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
+    <span>© 2026 Stephen Favour Ojonuba</span>
+    <button class="theme" id="theme" type="button">Switch theme</button>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var svg=document.getElementById('contours'),NS='http://www.w3.org/2000/svg';
+  for(var r=1;r<=16;r++){
+    var d='',base=r*17;
+    for(var i=0;i<=72;i++){
+      var a=i/72*Math.PI*2;
+      var rad=base+14*Math.sin(a*3+r*.35)+9*Math.cos(a*5-r*.2)+r*1.2*Math.sin(a*2);
+      var x=300+rad*Math.cos(a)*1.05, y=300+rad*Math.sin(a)*.9;
+      d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
+    }
+    var p=document.createElementNS(NS,'path');p.setAttribute('d',d+'Z');svg.appendChild(p);
+  }
+  var root=document.documentElement;
+  document.getElementById('theme').addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')==='dark' ||
+      (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+    root.setAttribute('data-theme',dark?'light':'dark');
+  });
+})();
+</script>
+</body>
+</html>
